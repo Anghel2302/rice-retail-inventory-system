@@ -1,0 +1,13 @@
+def run(pg,chk):
+    E=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
+    pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(150); pg.click('nav button >> nth=0')
+    pg.click('main [data-a=newRice]'); pg.fill('#rn','Sinandomeng'); pg.fill('#rp','52'); pg.fill('#rps','2500'); pg.fill('#rc','2275'); pg.fill('#rq','2'); pg.click('form[data-f=rice] button.pri'); pg.wait_for_timeout(80)
+    E(pg.inner_text('#sheet .bigq').startswith('100'),'2 sacks = 100 kg'); E('₱45.50' in pg.inner_text('#sheet .facts'),'cost per kilo ₱45.50'); chk('rice')
+    pg.click('#sheet [data-a=close]'); pg.click('nav button[data-t=sell]'); pg.click('.tile'); pg.click('[data-a=aquick][data-v="2"]'); E('₱104' in pg.inner_text('#aprev'),'2 kg = ₱104')
+    pg.click('form[data-f=add] button.pri'); pg.click('.tile'); pg.click('[data-a=amode][data-v=peso]'); pg.fill('#aq','100'); E('1.92 kg' in pg.inner_text('#aprev'),'₱100 = 1.92 kg')
+    pg.click('form[data-f=add] button.pri'); pg.click('.tile'); pg.click('[data-a=amode][data-v=sack]'); pg.fill('#aq','2'); pg.click('form[data-f=add] button.pri'); E('Only' in pg.inner_text('#sheet .err'),'cannot sell 2 sacks when 96 kg left')
+    pg.fill('#aq','1'); pg.click('form[data-f=add] button.pri'); E('₱2,704' in pg.inner_text('#bar'),'cart ₱2,704'); chk('sell-cart')
+    pg.click('#bar [data-a=checkout]'); pg.fill('#cash','3000'); pg.click('form[data-f=sale] button.pri'); pg.wait_for_timeout(80); E('₱296' in pg.inner_text('#sheet'),'change ₱296')
+    pg.click('#sheet [data-a=close]'); pg.click('nav button[data-t=stock]'); pg.click('main .row'); E(pg.inner_text('#sheet .bigq').startswith('46.08'),'stock 46.08 kg: '+pg.inner_text('#sheet .bigq'))
+    pg.click('[data-a=count]'); pg.fill('#ck','45'); pg.click('form[data-f=count] button.pri'); pg.wait_for_timeout(80); E(pg.inner_text('#sheet .bigq').startswith('45'),'count to 45 kg')
+    pg.click('#sheet [data-a=close]'); pg.click('nav button[data-t=reports]'); t=pg.inner_text('main'); E('₱2,704' in t,'sales ₱2,704'); E('1.08 kg' in t,'loss 1.08 kg from count'); chk('reports')

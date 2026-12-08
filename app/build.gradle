@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ph.freethesis.bigasan'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ph.freethesis.bigasan'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // One fixed key, so every new build installs over the old one and keeps the records.
+    signingConfigs {
+        release {
+            storeFile file('bigasanriceretail.keystore')
+            storePassword 'bigasanriceretail123'
+            keyAlias 'bigasanriceretail'
+            keyPassword 'bigasanriceretail123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
